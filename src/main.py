@@ -19,42 +19,32 @@ def load_instruments():
 
 def load_prices():
     with open(DATA_DIR / "prices.csv", encoding="utf-8") as file:
-        return list(csv.DictReader(file))
+        return [{**row, "close": float(row["close"])} for row in csv.DictReader(file)]
 
 
 def filter_prices(prices, ticker):
     return [row for row in prices if row["ticker"] == ticker]
 
 
+def display_market_summary(asset, prices, show_currency):
+    currency = f" {asset['currency']}" if show_currency else ""
+    print(f"{asset['ticker']} - {asset['name']}")
+    print(f"Observations : {len(prices)}")
+    print(f"First close  : {prices[0]['close']:.2f}{currency}")
+    print(f"Last close   : {prices[-1]['close']:.2f}{currency}")
+
+
 def main():
     instruments = load_instruments()
     prices = load_prices()
-
-    instrument = instruments["instrument"]
-    benchmark = instruments["benchmark"]
-
-    instrument_prices = filter_prices(prices, instrument["ticker"])
-    benchmark_prices = filter_prices(prices, benchmark["ticker"])
-
-    instrument_latest = instrument_prices[-1]
-    benchmark_latest = benchmark_prices[-1]
-
     print("=== MarketPulse ===")
-    print()
-    print("Instrument")
-    print(f"{instrument['ticker']} - {instrument['name']}")
-    print(f"Last price: {instrument_latest['close']} {instrument['currency']}")
-    print()
-    print("Benchmark")
-    print(f"{benchmark['ticker']} - {benchmark['name']}")
-    print(f"Last level: {benchmark_latest['close']}")
-    print()
-    print(f"Period: {LOOKBACK_LABEL}")
-    print(f"Interval: {INTERVAL_LABEL}")
-    print()
-    print("Observations")
-    print(f"{instrument['ticker']}: {len(instrument_prices)}")
-    print(f"{benchmark['ticker']}: {len(benchmark_prices)}")
+    print(f"Period   : {LOOKBACK_LABEL}")
+    print(f"Interval : {INTERVAL_LABEL}")
+    for role in ("instrument", "benchmark"):
+        asset = instruments[role]
+        print()
+        print(role.capitalize())
+        display_market_summary(asset, filter_prices(prices, asset["ticker"]), role == "instrument")
 
 
 if __name__ == "__main__":
