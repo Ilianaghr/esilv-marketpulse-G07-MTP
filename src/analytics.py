@@ -18,6 +18,8 @@ def align_series(instrument_prices, benchmark_prices):
 def calculate_period_return(prices):
     """Return the percentage change from the first to the last aligned close."""
     first_close = prices[0]["close"]
+    if first_close == 0:
+        raise ValueError("Period return requires a nonzero first close.")
     last_close = prices[-1]["close"]
     return (last_close / first_close - 1) * 100
 
@@ -38,3 +40,12 @@ def calculate_base_100(prices):
 def calculate_relative_performance(instrument_return, benchmark_return):
     """Return the difference in percentage points."""
     return instrument_return - benchmark_return
+
+
+def describe_relative_performance(percentage_points):
+    """Describe the instrument's performance relative to its benchmark."""
+    if percentage_points > 0:
+        return "outperformed"
+    if percentage_points < 0:
+        return "underperformed"
+    return "matched"

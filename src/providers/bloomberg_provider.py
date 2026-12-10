@@ -3,7 +3,6 @@
 import json
 from pathlib import Path
 
-
 BLOOMBERG_IDENTIFIERS = {"AAPL": "AAPL US Equity", "SP500": "SPX Index"}
 REFERENCE_SAMPLE = (
     Path(__file__).resolve().parents[2] / "data/sample/bloomberg_reference_sample.json"
@@ -41,8 +40,7 @@ def normalize_reference_series(series):
 def fetch_approved_sample_prices(tickers):
     """Load the sample once and return canonical rows for each requested ticker."""
     series_by_identifier = {
-        series["provider_identifier"]: series
-        for series in load_bloomberg_reference_sample()
+        series["provider_identifier"]: series for series in load_bloomberg_reference_sample()
     }
     prices_by_ticker = {}
     for ticker in tickers:
