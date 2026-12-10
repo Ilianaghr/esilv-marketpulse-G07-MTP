@@ -1,0 +1,78 @@
+$ git status --short --branch
+## reprise/sendyourcode
+$ git switch -c reprise/sendyourcode-dates
+Switched to a new branch 'reprise/sendyourcode-dates'
+$ git diff -- src/main.py
+diff --git a/src/main.py b/src/main.py
+index 0c86597..d8101af 100644
+--- a/src/main.py
++++ b/src/main.py
+@@ -30,6 +30,8 @@ def display_market_summary(asset, prices, show_currency):
+     currency = f" {asset['currency']}" if show_currency else ""
+     print(f"{asset['ticker']} - {asset['name']}")
+     print(f"Observations : {len(prices)}")
++    print(f"First date   : {prices[0]['date']}")
++    print(f"Last date    : {prices[-1]['date']}")
+     print(f"First close  : {prices[0]['close']:.2f}{currency}")
+     print(f"Last close   : {prices[-1]['close']:.2f}{currency}")
+
+$ git add src/main.py
+$ git diff --cached --check
+$ git commit -m feat:\ show\ first\ and\ last\ observation\ dates
+[reprise/sendyourcode-dates 6b499f3] feat: show first and last observation dates
+ 1 file changed, 2 insertions(+)
+$ git diff reprise/sendyourcode...HEAD -- src/main.py
+diff --git a/src/main.py b/src/main.py
+index 0c86597..d8101af 100644
+--- a/src/main.py
++++ b/src/main.py
+@@ -30,6 +30,8 @@ def display_market_summary(asset, prices, show_currency):
+     currency = f" {asset['currency']}" if show_currency else ""
+     print(f"{asset['ticker']} - {asset['name']}")
+     print(f"Observations : {len(prices)}")
++    print(f"First date   : {prices[0]['date']}")
++    print(f"Last date    : {prices[-1]['date']}")
+     print(f"First close  : {prices[0]['close']:.2f}{currency}")
+     print(f"Last close   : {prices[-1]['close']:.2f}{currency}")
+
+$ git switch reprise/sendyourcode
+Switched to branch 'reprise/sendyourcode'
+$ git merge --no-ff reprise/sendyourcode-dates -m merge:\ integrate\ observation\ dates
+Merge made by the 'ort' strategy.
+ src/main.py | 2 ++
+ 1 file changed, 2 insertions(+)
+$ git branch --merged reprise/sendyourcode
+* reprise/sendyourcode
+  reprise/sendyourcode-dates
+  reprise/sendyourcode-td02
+  reprise/sendyourcode-td03
+$ git log --graph --oneline -6
+*   450195a merge: integrate observation dates
+|\
+| * 6b499f3 feat: show first and last observation dates
+|/
+* 0b93bf7 docs: record the local Git workflow
+* ed76015 feat: show first and last closes
+* ba5c9f4 Update Readme
+* 9fd6c8a Update Readme
+$ python3 -B src/main.py
+=== MarketPulse ===
+Period   : 1 month
+Interval : Daily
+
+Instrument
+AAPL - Apple Inc.
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 250.00 USD
+Last close   : 266.20 USD
+
+Benchmark
+SP500 - S&P 500
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 6600.00
+Last close   : 6742.00
+$ git status --porcelain
