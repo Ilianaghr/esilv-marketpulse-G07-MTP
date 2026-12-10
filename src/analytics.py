@@ -18,6 +18,8 @@ def align_series(instrument_prices, benchmark_prices):
 def calculate_period_return(prices):
     """Return the percentage change from the first to the last aligned close."""
     first_close = prices[0]["close"]
+    if first_close == 0:
+        raise ValueError("Period return requires a nonzero first close.")
     last_close = prices[-1]["close"]
     return (last_close / first_close - 1) * 100
 
