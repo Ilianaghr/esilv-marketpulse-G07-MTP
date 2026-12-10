@@ -38,3 +38,14 @@ python src/dashboard.py
 ```
 
 Ouvrir l’adresse indiquée par Dash. Le mode **Bloomberg stage — APPROVED_SAMPLE** utilise l’échantillon local du cours. Les deux séries couvrent 21 séances quotidiennes communes. Le terminal et le tableau de bord affichent **+6,48 %** pour AAPL, **+2,15 %** pour SP500 et **+4,33 points** d’écart. À partir du TD10, le terminal accepte aussi `--provider yahoo`, qui utilise des données distantes.
+
+## Vérifications TD13
+
+```bash
+ruff check .
+ruff format --check .
+pytest -q
+./scripts/next_version.sh
+```
+
+[Guide de la CI et du versionnage](docs/TD13_CI.md). Les tags publiés correspondent aux exécutions du workflow Release sur le `main` du groupe. Les nouveaux tags suivent le format `MAJOR.MINOR.PATCH`.
