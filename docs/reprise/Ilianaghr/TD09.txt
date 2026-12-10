@@ -1,0 +1,3 @@
+AAPL AAPL US Equity 21 observations, première ligne : {'ticker': 'AAPL', 'date': '2026-09-01', 'open': 249.2, 'high': 251.5, 'low': 248.0, 'close': 250.0, 'volume': 38000000}
+SP500 SPX Index 21 observations, première ligne : {'ticker': 'SP500', 'date': '2026-09-01', 'open': 6592.0, 'high': 6615.0, 'low': 6580.0, 'close': 6600.0, 'volume': 0}
+APPROVED_SAMPLE : 42 lignes conformes au fichier attendu, 21 volumes nuls SP500 conservés.

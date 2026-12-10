@@ -30,3 +30,7 @@ Each entry in `series` identifies one instrument and contains its `observations`
 Both series cover the same 21 dates from 2026-09-01 through 2026-09-30. All required fields are present and populated. Preserve the zero volume recorded for every SP500 observation.
 
 For each observation, carry the parent series’ canonical ticker into the output row. Compare the resulting 42 rows with the `rows` array in the [expected canonical result](../data/sample/bloomberg_reference_expected.json).
+
+## Vérification complémentaire de l’échantillon
+
+La reprise du TD09 a comparé chacune des 42 lignes reconstruites par paire `(ticker, date)` au JSON attendu. Aucune valeur requise ne manque. Les 21 volumes nuls du benchmark sont enregistrés dans le fichier source et conservés dans le résultat canonique. Le [journal de la reprise](reprise/Ilianaghr/TD09.txt) montre la première observation de chaque série et le résultat de la comparaison.
