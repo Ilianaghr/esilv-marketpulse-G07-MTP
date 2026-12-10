@@ -30,6 +30,8 @@ def display_market_summary(asset, prices, show_currency):
     currency = f" {asset['currency']}" if show_currency else ""
     print(f"{asset['ticker']} - {asset['name']}")
     print(f"Observations : {len(prices)}")
+    print(f"First date   : {prices[0]['date']}")
+    print(f"Last date    : {prices[-1]['date']}")
     print(f"First close  : {prices[0]['close']:.2f}{currency}")
     print(f"Last close   : {prices[-1]['close']:.2f}{currency}")
 
