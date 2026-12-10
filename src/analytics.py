@@ -17,7 +17,11 @@ def calculate_base_100(prices):
     if first_close == 0:
         raise ValueError("Base 100 requires a nonzero first close.")
     return [
-        {"date": row["date"], "ticker": row["ticker"], "value": 100 * row["close"] / first_close}
+        {
+            "date": row["date"],
+            "ticker": row["ticker"],
+            "value": 100 * row["close"] / first_close,
+        }
         for row in prices
     ]
 

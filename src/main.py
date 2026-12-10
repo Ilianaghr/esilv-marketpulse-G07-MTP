@@ -1,4 +1,4 @@
-import csv
+import argparse
 import json
 from pathlib import Path
 
@@ -8,7 +8,7 @@ from analytics import (
     calculate_period_return,
     calculate_relative_performance,
 )
-
+from providers.bloomberg_provider import fetch_approved_sample_prices
 
 DATA_DIR = Path("data/sample")
 
@@ -22,27 +22,6 @@ INTERVAL_LABEL = "Daily"
 def load_instruments():
     with open(DATA_DIR / "instruments.json", encoding="utf-8") as file:
         return json.load(file)
-
-
-def load_prices():
-    with open(DATA_DIR / "prices.csv", encoding="utf-8") as file:
-        return [normalize_price_row(row) for row in csv.DictReader(file)]
-
-
-def normalize_price_row(row):
-    return {
-        "date": row["date"],
-        "ticker": row["ticker"],
-        "open": float(row["open"]),
-        "high": float(row["high"]),
-        "low": float(row["low"]),
-        "close": float(row["close"]),
-        "volume": int(row["volume"]),
-    }
-
-
-def filter_prices(prices, ticker):
-    return [row for row in prices if row["ticker"] == ticker]
 
 
 def display_market_summary(asset, prices, show_currency):
@@ -82,8 +61,9 @@ def compare_market(assets, prices):
 
 def display_comparison(snapshot):
     print("=== MarketPulse ===")
-    print(f"Period   : {LOOKBACK_LABEL}")
-    print(f"Interval : {INTERVAL_LABEL}")
+    print(f"Provider : {snapshot['provider']}")
+    print(f"Period   : {snapshot['lookback']}")
+    print(f"Interval : {snapshot['interval']}")
     for role in ("instrument", "benchmark"):
         print()
         print(role.capitalize())
@@ -98,11 +78,38 @@ def display_comparison(snapshot):
         print(f"{snapshot[role]['ticker']}: {rows[0]['value']:.2f} -> {rows[-1]['value']:.2f}")
 
 
-def main():
+def build_market_snapshot(provider="bloomberg"):
     assets = load_instruments()
-    rows = load_prices()
-    prices = {asset["ticker"]: filter_prices(rows, asset["ticker"]) for asset in assets.values()}
-    display_comparison(compare_market(assets, prices))
+    tickers = tuple(assets[role]["ticker"] for role in ("instrument", "benchmark"))
+    if provider == "bloomberg":
+        prices = fetch_approved_sample_prices(tickers)
+        label = "Bloomberg stage - APPROVED_SAMPLE"
+    elif provider == "yahoo":
+        from providers.yahoo_provider import fetch_yahoo_prices
+
+        prices = {
+            ticker: fetch_yahoo_prices(ticker, period="1mo", interval="1d") for ticker in tickers
+        }
+        label = "Yahoo Finance via yfinance"
+    else:
+        raise ValueError(f"Unsupported provider: {provider}")
+
+    return {
+        "provider": label,
+        "lookback": LOOKBACK_LABEL,
+        "interval": INTERVAL_LABEL,
+        **compare_market(assets, prices),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Compare AAPL and the S&P 500.")
+    parser.add_argument("--provider", choices=("bloomberg", "yahoo"), default="bloomberg")
+    args = parser.parse_args()
+    try:
+        display_comparison(build_market_snapshot(args.provider))
+    except ValueError as exc:
+        parser.exit(1, f"{exc}\n")
 
 
 if __name__ == "__main__":
