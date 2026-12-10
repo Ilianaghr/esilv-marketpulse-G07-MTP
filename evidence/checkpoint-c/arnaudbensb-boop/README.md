@@ -12,3 +12,5 @@ La reprise individuelle rétablit la commande CSV et ajoute deux tests sur les d
 Du 1er au 30 septembre 2026, les 21 séances communes donnent +6,48 % pour Apple et +2,15 % pour le S&P 500. L’écart est de +4,33 points. Les courbes finissent à 106,48 et 102,15.
 
 Le contrôle a été effectué sur un clone propre avec Python 3.12 et des dépendances installées dans un environnement neuf. Les 11 tests passent. Le terminal, la page Dash et son contenu répondent correctement.
+
+[Pull request individuelle nº 28](03_final_pull_request.png) · Branche ArnaudBensimhon vers main, revue demandée à Iliana.
