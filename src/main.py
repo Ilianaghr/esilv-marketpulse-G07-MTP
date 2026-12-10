@@ -1,4 +1,3 @@
-import csv
 import json
 from pathlib import Path
 
@@ -8,6 +7,7 @@ from analytics import (
     calculate_period_return,
     calculate_relative_performance,
 )
+from providers.yahoo_provider import fetch_yahoo_prices
 
 
 DATA_DIR = Path("data/sample")
@@ -17,33 +17,12 @@ DATA_DIR = Path("data/sample")
 # Parsing YAML is optional and is not required by the 18-hour lab sequence.
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
-PROVIDER_LABEL = "CSV"
+PROVIDER_LABEL = "Yahoo Finance via yfinance"
 
 
 def load_instruments():
     with open(DATA_DIR / "instruments.json", encoding="utf-8") as file:
         return json.load(file)
-
-
-def load_prices():
-    with open(DATA_DIR / "prices.csv", encoding="utf-8") as file:
-        return [normalize_csv_row(row) for row in csv.DictReader(file)]
-
-
-def normalize_csv_row(row):
-    return {
-        "date": row["date"],
-        "ticker": row["ticker"],
-        "open": float(row["open"]),
-        "high": float(row["high"]),
-        "low": float(row["low"]),
-        "close": float(row["close"]),
-        "volume": int(row["volume"]),
-    }
-
-
-def filter_prices(prices, ticker):
-    return [row for row in prices if row["ticker"] == ticker]
 
 
 def describe_prices(prices):
@@ -99,13 +78,17 @@ def display_comparison(instrument, benchmark, instrument_prices, benchmark_price
 
 def main():
     assets = load_instruments()
-    prices = load_prices()
     instrument, benchmark = assets["instrument"], assets["benchmark"]
+    try:
+        instrument_prices = fetch_yahoo_prices(instrument["ticker"])
+        benchmark_prices = fetch_yahoo_prices(benchmark["ticker"])
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
     display_comparison(
         instrument,
         benchmark,
-        filter_prices(prices, instrument["ticker"]),
-        filter_prices(prices, benchmark["ticker"]),
+        instrument_prices,
+        benchmark_prices,
     )
 
 
