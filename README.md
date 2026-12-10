@@ -186,11 +186,11 @@ calculate once
 present many times
 ```
 
-## Install and run MarketPulse (TD12)
-
 [Parcours individuel TD01 à TD12 · Arnaud Bensimhon](PARCOURS_ARNAUD.md)
 
 Pour utiliser le fichier local, lancer `python src/main.py --provider csv`.
+
+## Install and run MarketPulse (TD12)
 
 MarketPulse compares Apple (`AAPL`) with the S&P 500 (`SP500`). The terminal
 and Dash dashboard show the same period returns, relative performance and
