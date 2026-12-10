@@ -30,6 +30,11 @@ def test_period_return_matches_known_percentage():
     assert calculate_period_return([{"close": 80.0}, {"close": 90.0}]) == pytest.approx(12.5)
 
 
+def test_period_return_rejects_a_zero_first_close():
+    with pytest.raises(ValueError, match="nonzero first close"):
+        calculate_period_return([{"close": 0.0}, {"close": 90.0}])
+
+
 def test_base_100_with_only_one_observation():
     prices = [{"date": "2026-09-01", "ticker": "AAPL", "close": 250.0}]
 
