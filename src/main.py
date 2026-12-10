@@ -1,7 +1,7 @@
-from pathlib import Path
 import argparse
 import csv
 import json
+from pathlib import Path
 
 from analytics import (
     align_series,
@@ -10,7 +10,6 @@ from analytics import (
     calculate_relative_performance,
 )
 from providers.bloomberg_provider import fetch_approved_sample_prices
-
 
 DATA_DIR = Path("data/sample")
 
@@ -120,9 +119,7 @@ def build_market_snapshot(provider="bloomberg"):
         "benchmark_prices": aligned_benchmark,
         "instrument_return": instrument_return,
         "benchmark_return": benchmark_return,
-        "relative_performance": calculate_relative_performance(
-            instrument_return, benchmark_return
-        ),
+        "relative_performance": calculate_relative_performance(instrument_return, benchmark_return),
         "instrument_base_100": calculate_base_100(aligned_instrument),
         "benchmark_base_100": calculate_base_100(aligned_benchmark),
     }
