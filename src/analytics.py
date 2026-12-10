@@ -38,3 +38,12 @@ def calculate_base_100(prices):
 def calculate_relative_performance(instrument_return, benchmark_return):
     """Return the difference in percentage points."""
     return instrument_return - benchmark_return
+
+
+def describe_relative_performance(percentage_points):
+    """Describe the instrument's performance relative to its benchmark."""
+    if percentage_points > 0:
+        return "outperformed"
+    if percentage_points < 0:
+        return "underperformed"
+    return "matched"

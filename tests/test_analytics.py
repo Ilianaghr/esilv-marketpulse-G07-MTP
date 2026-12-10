@@ -1,6 +1,11 @@
 import pytest
 
-from analytics import align_series, calculate_base_100, calculate_period_return
+from analytics import (
+    align_series,
+    calculate_base_100,
+    calculate_period_return,
+    describe_relative_performance,
+)
 
 
 def test_align_series_keeps_common_dates_in_order():
@@ -31,3 +36,11 @@ def test_base_100_with_only_one_observation():
     assert calculate_base_100(prices) == [
         {"date": "2026-09-01", "ticker": "AAPL", "value": 100.0},
     ]
+
+
+@pytest.mark.parametrize(
+    ("percentage_points", "description"),
+    [(4.33, "outperformed"), (-2.0, "underperformed"), (0.0, "matched")],
+)
+def test_describe_relative_performance(percentage_points, description):
+    assert describe_relative_performance(percentage_points) == description

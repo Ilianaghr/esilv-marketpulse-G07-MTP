@@ -8,6 +8,7 @@ from analytics import (
     calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
+    describe_relative_performance,
 )
 from providers.bloomberg_provider import fetch_approved_sample_prices
 
@@ -164,6 +165,8 @@ def display_market_snapshot(snapshot):
         f"{instrument['ticker']} vs {benchmark['ticker']} : "
         f"{snapshot['relative_performance']:+.2f} percentage points"
     )
+    comparison = describe_relative_performance(snapshot["relative_performance"])
+    print(f"{instrument['ticker']} {comparison} {benchmark['ticker']}.")
 
     print()
     print("Base 100")
