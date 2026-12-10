@@ -556,7 +556,18 @@ PENDING_EXTERNAL
 
 Such supports are not activated as student exercises until their real delivery gate passes.
 
-This README intentionally does not display CI, security, release or license badges because those contracts are not present in the CORE repository.
+## CI and version tags (TD13)
+
+GitHub Actions runs Ruff and then pytest for each pull request. Both checks are
+required before merging into `main`. On `main`, the Release workflow runs the
+same checks before computing a version from Conventional Commits.
+
+A `feat:` commit increments the minor version and a `fix:` commit increments
+the patch version. A breaking change increments the major version. Documentation
+changes alone leave the latest version in place.
+
+See the [TD13 guide](docs/TD13_CI.md), [workflow runs](https://github.com/Ilianaghr/esilv-marketpulse-G07-MTP/actions)
+and [annotated tags](https://github.com/Ilianaghr/esilv-marketpulse-G07-MTP/tags).
 
 
 ---
