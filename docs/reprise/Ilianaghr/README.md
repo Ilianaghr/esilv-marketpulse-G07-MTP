@@ -20,7 +20,7 @@ MarketPulse, équipe G07-MTP. Les TD02, TD03, TD07, TD08 et TD09 ont été repri
 
 ## Reproduire les exercices repris
 
-Exécuter les commandes depuis la racine d’une copie du dépôt. Les branches de reprise conservent les versions successives. Les PR 29 à 31 ciblent l’étape précédente de la reprise afin de présenter seulement les changements de chaque TD.
+Exécuter les commandes depuis la racine d’une copie du dépôt. Les branches de reprise conservent les versions successives des exercices. Les PR 29 à 31 ont été fusionnées dans l’ordre sur la [branche d’intégration individuelle](https://github.com/Ilianaghr/esilv-marketpulse-G07-MTP/tree/reprise/ilianaghr-integration). Les commandes ci-dessous s’appliquent à chaque version.
 
 | Version de l’exercice | Commande |
 |---|---|
