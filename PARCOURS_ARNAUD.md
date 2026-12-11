@@ -36,6 +36,7 @@ L’échantillon du 1er au 30 septembre 2026 contient 21 séances communes. AAPL
 | 10 · Normalisation | [Fournisseur](src/providers/bloomberg_provider.py). Le test individuel compare chaque ligne avec le résultat attendu. |
 | 11 · Tableau de bord | [Vue Dash](src/dashboard.py). Le test individuel vérifie les dates et les valeurs des deux courbes. |
 | 12 · Intégration | [Checkpoint C individuel](evidence/checkpoint-c/arnaudbensb-boop/README.md) et [tests d’intégration](tests/test_market_snapshot.py). |
+| 13 · Intégration continue | [Validation individuelle](docs/TD13_ARNAUD.md) du lint, des tests et des tags automatiques du projet. |
 
 Les rendus et revues antérieurs gardent l’attribution de l’historique commun. Les énoncés se trouvent dans [labs](labs/).
 
