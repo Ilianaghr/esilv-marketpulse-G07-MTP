@@ -12,7 +12,7 @@ from analytics import (
 )
 from providers.bloomberg_provider import fetch_approved_sample_prices
 
-DATA_DIR = Path("data/sample")
+DATA_DIR = Path(__file__).resolve().parents[1] / "data/sample"
 
 # These starter values mirror config/settings.yml.
 # settings.yml is a human-readable configuration contract in the CORE.
@@ -94,6 +94,10 @@ def build_market_snapshot(provider="bloomberg"):
     if provider == "bloomberg":
         prices = fetch_approved_sample_prices(tickers)
         provider_label = BLOOMBERG_SAMPLE_LABEL
+    elif provider == "csv":
+        rows = load_prices()
+        prices = {ticker: filter_prices(rows, ticker) for ticker in tickers}
+        provider_label = "CSV"
     elif provider == "yahoo":
         from providers.yahoo_provider import fetch_yahoo_prices
 
@@ -184,9 +188,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Compare the MarketPulse series.")
     parser.add_argument(
         "--provider",
-        choices=("bloomberg", "yahoo"),
+        choices=("bloomberg", "csv", "yahoo"),
         default="bloomberg",
-        help="use the approved Bloomberg sample (default) or Yahoo Finance",
+        help="compare the approved Bloomberg sample (default), local CSV, or Yahoo Finance",
     )
     args = parser.parse_args(argv)
     try:
