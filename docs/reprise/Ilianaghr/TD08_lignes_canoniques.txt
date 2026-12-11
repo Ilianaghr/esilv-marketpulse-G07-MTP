@@ -1,0 +1,3 @@
+AAPL (AAPL), 21 lignes, dernière ligne : {'date': '2026-12-10', 'ticker': 'AAPL', 'open': 348.20001220703125, 'high': 351.7799987792969, 'low': 340.9100036621094, 'close': 341.42999267578125, 'volume': 38426045}
+SP500 (^GSPC), 21 lignes, dernière ligne : {'date': '2026-12-10', 'ticker': 'SP500', 'open': 7206.080078125, 'high': 7266.1298828125, 'low': 7038.669921875, 'close': 7046.56982421875, 'volume': 3282371000}
+Séances communes : 21 du 2026-11-11 au 2026-12-10

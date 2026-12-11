@@ -1,0 +1,28 @@
+=== MarketPulse ===
+Provider: Yahoo Finance via yfinance
+Period: 1 month
+Interval: Daily
+
+Instrument
+AAPL - Apple Inc.
+Observations : 21
+First date   : 2026-11-11
+Last date    : 2026-12-10
+First close  : 355.63 USD
+Last close   : 341.43 USD
+Period return: -3.99%
+
+Benchmark
+SP500 - S&P 500
+Observations : 21
+First date   : 2026-11-11
+Last date    : 2026-12-10
+First close  : 7619.38
+Last close   : 7046.57
+Period return: -7.52%
+
+Relative performance: +3.52 percentage points
+
+Base 100
+AAPL: 100.00 -> 96.01
+SP500: 100.00 -> 92.48
